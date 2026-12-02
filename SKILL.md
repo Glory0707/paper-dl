@@ -16,6 +16,17 @@ description: >-
 - 只做下载：不检索、不补找、不判断相关性，清单之外的不要自己加。
 - 网络环境（Clash、校园网）用户自己会准备好：**不要检测、不要碰 Clash、不要改系统代理或 hosts**。
 
+## 开始前：确认 Playwright MCP 可用
+
+动手前先探一下工具：调一次 `browser_tabs`（`action: "list"`），或 `browser_navigate` 打开 `about:blank`。
+
+- 能正常返回 → 继续。
+- 工具不存在、报 not found / 未连接 → **先停下**，告诉用户需要安装并启用 Playwright MCP，给出安装方式：
+  - Claude Code：`claude mcp add playwright -- npx @playwright/mcp@latest`
+  - 其他客户端：在 MCP 设置里添加 command `npx`、args `["@playwright/mcp@latest"]`
+
+  等用户装好并确认后再继续。不要改用别的浏览器工具硬下。
+
 ## 单篇怎么下（Playwright MCP）
 
 1. `browser_navigate` 打开。DOI 用 `https://doi.org/<doi>`，arXiv 用 `https://arxiv.org/abs/<id>`，PMC 用 `https://pmc.ncbi.nlm.nih.gov/articles/<PMCID>/`。
