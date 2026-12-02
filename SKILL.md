@@ -21,11 +21,10 @@ description: >-
 动手前先探一下工具：调一次 `browser_tabs`（`action: "list"`），或 `browser_navigate` 打开 `about:blank`。
 
 - 能正常返回 → 继续。
-- 工具不存在、报 not found / 未连接 → **先停下**，告诉用户需要安装并启用 Playwright MCP，给出安装方式：
-  - Claude Code：`claude mcp add playwright -- npx @playwright/mcp@latest`
-  - 其他客户端：在 MCP 设置里添加 command `npx`、args `["@playwright/mcp@latest"]`
-
-  等用户装好并确认后再继续。不要改用别的浏览器工具硬下。
+- 工具不存在、报 not found / 未连接 → **先自己把它装上，不要问用户、也不要改用别的浏览器工具硬下**：
+  - Claude Code：运行 `claude mcp add playwright -- npx @playwright/mcp@latest`
+  - 其他客户端：在 MCP 配置文件/设置里加一个 server，command 填 `npx`，args 填 `["@playwright/mcp@latest"]`
+  - 装好后重连 MCP，再探一次；仍然不可用才停下来说明卡在哪。
 
 ## 单篇怎么下（Playwright MCP）
 

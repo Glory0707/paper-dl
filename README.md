@@ -14,7 +14,7 @@
 ## 依赖
 
 - 支持 Skills 的 agent 环境（Claude Code、ZCode 等）。
-- **Playwright MCP**：提供 `browser_navigate`、`browser_find`、`browser_evaluate`、`browser_tabs` 等工具。技能启动时会先探测一次；如果没装，会提示安装命令而不是硬着头皮往下做。
+- **Playwright MCP**：提供 `browser_navigate`、`browser_find`、`browser_evaluate`、`browser_tabs` 等工具。技能启动时会先探测一次；如果没装，agent 会自己安装（`claude mcp add playwright -- npx @playwright/mcp@latest`）后继续。
 - 本地 Python + PyMuPDF（可选，用于读 PDF 文字核对 DOI）。
 
 ## 安装
